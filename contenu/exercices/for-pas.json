@@ -1,0 +1,30 @@
+{
+ "titre": "Avec un pas",
+ "niveau": 2,
+ "enonce": "<p>Qu'affiche ce programme ?</p><pre>for m in range(2, 11, 3):\n    print(m)</pre>",
+ "indices": [
+  "<p>Le premier nombre est le départ, le deuxième la fin, le troisième le pas.</p>"
+ ],
+ "reponse": {
+  "type": "choix",
+  "choix": [
+   {
+    "texte": "<code>2</code>, puis <code>3</code>, puis <code>4</code>, puis <code>5</code>, puis <code>6</code>, puis <code>7</code>, puis <code>8</code>, puis <code>9</code>, puis <code>10</code>",
+    "retour": "<p>Le troisième nombre est le pas : on avance de 3 en 3, pas de 1 en 1.</p>"
+   },
+   {
+    "texte": "<code>2</code>, puis <code>5</code>, puis <code>8</code>, puis <code>11</code>",
+    "retour": "<p>11 est la borne de fin : elle n'est jamais prise, même quand on tombe juste dessus.</p>"
+   },
+   {
+    "texte": "<code>2</code>, puis <code>5</code>, puis <code>8</code>",
+    "juste": true
+   },
+   {
+    "texte": "<code>3</code>, puis <code>6</code>, puis <code>9</code>",
+    "retour": "<p>On part du premier nombre, 2, puis on ajoute 3 à chaque tour. On ne cherche pas les multiples de 3.</p>"
+   }
+  ]
+ },
+ "correction": "<p>On part de 2 et on ajoute 3 : 2, 5, 8. Le suivant serait 11, la borne de fin, qui n'est jamais prise.</p>"
+}

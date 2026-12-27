@@ -1,0 +1,30 @@
+{
+ "titre": "Le total au mauvais endroit",
+ "niveau": 2,
+ "enonce": "<p>Qu'affiche ce programme ?</p><pre>for i in range(1, 4):\n    total = 0\n    total = total + i\nprint(total)</pre>",
+ "indices": [
+  "<p>Suis <code>total</code> au dernier tour seulement, quand <code>i</code> vaut 3.</p>"
+ ],
+ "reponse": {
+  "type": "choix",
+  "choix": [
+   {
+    "texte": "<code>6</code>",
+    "retour": "<p>Ce serait juste si <code>total = 0</code> était avant la boucle. Ici, le total est remis à zéro à chaque tour.</p>"
+   },
+   {
+    "texte": "<code>3</code>",
+    "juste": true
+   },
+   {
+    "texte": "<code>0</code>",
+    "retour": "<p>Après la remise à zéro, la ligne suivante ajoute encore <code>i</code>.</p>"
+   },
+   {
+    "texte": "<code>1</code>, puis <code>2</code>, puis <code>3</code>",
+    "retour": "<p><code>print</code> n'est pas décalé : il s'exécute une seule fois, à la fin.</p>"
+   }
+  ]
+ },
+ "correction": "<p>À chaque tour, <code>total</code> repart de 0, puis reçoit <code>i</code>. Après le dernier tour, il vaut 0 + 3 = 3. Le départ d'un total s'écrit toujours <strong>avant</strong> la boucle.</p>"
+}

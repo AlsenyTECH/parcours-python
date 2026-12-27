@@ -1,0 +1,45 @@
+# Réglages du parcours, lus par « moteur construire » et « moteur paquet » (mathnexus-moteur).
+
+[parcours]
+titre = "Python, Git et Bash"
+titre_long = "Python, Git et Bash de zéro"
+sous_titre = "Écrire, tester, corriger et enregistrer un programme"
+description = "Un parcours pour débuter en programmation et finir par une petite application : Python, Git et Bash, avec des exemples de l'école, de la cryptographie et de la sécurité."
+auteur = "MathNexus"
+annee = 2026
+slug = "python-de-zero"          # ne change plus après le premier import dans MathNexus
+matiere = "Informatique"
+cycle = "universite"
+theme = "Programmation"
+niveau = "Débutant"
+couverture_symbole = "for n in notes:"
+couverture_couleur = "#1f5f8b"
+
+[site]
+url = "https://alsenytech.github.io/parcours-python/"
+sortie = "_site"
+videos = "videos"
+prefixe_stockage = "python"
+icone = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231f5f8b'/%3E%3Ctext x='16' y='22' font-size='15' text-anchor='middle' fill='white' font-family='monospace'%3E%26gt;_%3C/text%3E%3C/svg%3E"
+message_accueil_vide = "Aucune étape validée pour l'instant."
+css = ["modele/python.css"]
+js = ["modele/python.js"]        # pas à pas, prédictions et ateliers de programme
+scripts_partie = ["site.js", "python.js"]
+
+[[site.barre]]
+lien = "index.html"
+texte = "Accueil"
+
+[parties]
+nom = "Module"
+demonstratif = "ce module"
+complement = "du module"
+fichier = "module-{num}.html"
+
+[gabarit]
+temps = [
+  { nom = "Comprendre", consigne = "Lis, puis fais avancer le programme ligne par ligne." },
+  { nom = "Prédire", consigne = "Écris ta réponse sur une feuille avant de cliquer." },
+  { nom = "Programmer", consigne = "Écris le programme toi-même ; des essais automatiques le vérifient." },
+  { nom = "S'exercer", consigne = "Trois exercices, puis le test de sortie." },
+]

@@ -1,0 +1,31 @@
+{
+ "titre": "Une somme, puis un affichage",
+ "niveau": 1,
+ "enonce": "<p>Qu'affiche ce programme ?</p><pre>total = 0\nfor i in range(1, 5):\n    total = total + i\nprint(total)</pre>",
+ "indices": [
+  "<p>Combien de fois la ligne <code>print(total)</code> s'exécute-t-elle ? Regarde son décalage.</p>",
+  "<p>Écris les valeurs de <code>i</code>, puis celles de <code>total</code>, dans un tableau à deux colonnes.</p>"
+ ],
+ "reponse": {
+  "type": "choix",
+  "choix": [
+   {
+    "texte": "<code>1</code>, puis <code>2</code>, puis <code>3</code>, puis <code>4</code>, puis <code>5</code>, puis <code>6</code>",
+    "retour": "<p>Tu as affiché les valeurs de <code>i</code>, et trop loin. Ici, aucun <code>print</code> n'est dans la boucle, et <code>range(1, 5)</code> s'arrête à 4.</p>"
+   },
+   {
+    "texte": "<code>1</code>, puis <code>3</code>, puis <code>6</code>, puis <code>10</code>",
+    "retour": "<p>Ce sont bien les valeurs successives de <code>total</code>. Mais <code>print</code> n'est pas décalé : il n'est pas dans la boucle, il s'exécute une seule fois, à la fin.</p>"
+   },
+   {
+    "texte": "<code>10</code>",
+    "juste": true
+   },
+   {
+    "texte": "<code>15</code>",
+    "retour": "<p>Tu as ajouté 5. La borne de fin de <code>range(1, 5)</code> n'est jamais prise : <code>i</code> vaut 1, 2, 3, 4.</p>"
+   }
+  ]
+ },
+ "correction": "<p><code>i</code> vaut 1, 2, 3 puis 4, et <code>total</code> vaut 1, 3, 6 puis 10. La ligne <code>print(total)</code> n'est pas décalée : elle s'exécute une seule fois, après la boucle. L'écran montre donc seulement 10.</p>"
+}

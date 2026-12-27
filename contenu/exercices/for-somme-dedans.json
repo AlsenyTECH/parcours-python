@@ -1,0 +1,30 @@
+{
+ "titre": "Le même calcul, un décalage de plus",
+ "niveau": 1,
+ "enonce": "<p>Qu'affiche ce programme ?</p><pre>total = 0\nfor i in range(1, 4):\n    total = total + i\n    print(total)</pre>",
+ "indices": [
+  "<p>Cette fois, <code>print</code> est-il dans la boucle ou après ?</p>"
+ ],
+ "reponse": {
+  "type": "choix",
+  "choix": [
+   {
+    "texte": "<code>6</code>",
+    "retour": "<p>Ce serait juste si <code>print</code> était après la boucle. Ici il est décalé : il s'exécute à chaque tour.</p>"
+   },
+   {
+    "texte": "<code>1</code>, puis <code>2</code>, puis <code>3</code>",
+    "retour": "<p>Tu as affiché <code>i</code>. Le programme affiche <code>total</code>, qui grandit à chaque tour.</p>"
+   },
+   {
+    "texte": "<code>1</code>, puis <code>3</code>, puis <code>6</code>",
+    "juste": true
+   },
+   {
+    "texte": "<code>1</code>, puis <code>3</code>, puis <code>6</code>, puis <code>10</code>",
+    "retour": "<p>Un tour de trop : <code>range(1, 4)</code> donne 1, 2, 3. La valeur 4 n'est jamais prise.</p>"
+   }
+  ]
+ },
+ "correction": "<p><code>print</code> est décalé, donc il est dans la boucle : il s'exécute 3 fois. <code>total</code> vaut 1, puis 1 + 2 = 3, puis 3 + 3 = 6.</p>"
+}
