@@ -11,8 +11,6 @@ import html
 import json
 import os
 import re
-import shutil
-import subprocess
 import sys
 import tempfile
 
@@ -20,6 +18,7 @@ RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CONTENU = os.path.join(RACINE, "contenu")
 sys.path.insert(0, CONTENU)
 import module1  # noqa: E402
+import paquet_relecture  # noqa: E402
 from _briques import executer  # noqa: E402
 from _harnais import HARNAIS  # noqa: E402
 from moteur.blocs import Qcm, parcourir  # noqa: E402
@@ -92,20 +91,9 @@ def messages():
 
 def paquet():
     with tempfile.TemporaryDirectory() as tmp:
-        copie = os.path.join(tmp, "parcours")
-        shutil.copytree(RACINE, copie, ignore=shutil.ignore_patterns(".git", ".venv", "_*site", "_apercu", "_paquet", "node_modules"))
-        registre = os.path.join(copie, "contenu", "registre.py")
-        with open(registre, encoding="utf-8") as f:
-            s = f.read()
-        for cle in module1.CORPS:
-            s, n = re.subn(r'(E\("%s".*?)(, statut="\w+")?\),\n' % cle, r'\1, statut="publie"),\n', s, count=1, flags=re.S)
-            assert n == 1, cle
-        with open(registre, "w", encoding="utf-8") as f:
-            f.write(s)
-        for commande in (["verifier", "--maj-cles"], ["paquet", "--sortie", os.path.join(tmp, "p.zip")]):
-            r = subprocess.run([sys.executable, "-m", "moteur", *commande], cwd=copie, capture_output=True, text=True)
-            assert r.returncode == 0, r.stdout + r.stderr
-        return os.path.getsize(os.path.join(tmp, "p.zip"))
+        sortie = os.path.join(tmp, "p.zip")
+        assert set(paquet_relecture.construire(sortie)) == set(module1.CORPS)
+        return os.path.getsize(sortie)
 
 
 if __name__ == "__main__":

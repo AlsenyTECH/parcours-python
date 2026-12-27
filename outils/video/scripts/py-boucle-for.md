@@ -1,8 +1,8 @@
 # Script vidéo : la boucle for, dans la boucle ou après ?
 
-- **Étape** : 1.7, `py-boucle-for`. **Durée visée** : environ 4 minutes. **Une seule idée** : ce qui est décalé se répète,
+- **Étape** : 1.7, `py-boucle-for`. **Durée** : 2 min 32. **Une seule idée** : ce qui est décalé se répète,
   ce qui n'est pas décalé s'exécute une fois, après.
-- **Statut** : à valider par Alseny. La vidéo n'est pas produite avant son accord.
+- **Statut** : vidéo produite le 27/12/2026 avec l'accord d'Alseny ; ses retours sont attendus.
 - **Voix** : voix gratuite (`--edge`). Aucun crédit ElevenLabs.
 - **Écran** : le code à gauche, un tableau « variables » à droite, l'écran du terminal en bas à droite.
 

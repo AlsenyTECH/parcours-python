@@ -15,7 +15,7 @@ import os
 import sys
 
 ICI = os.path.dirname(os.path.abspath(__file__))
-PAGE = "module-%d.html#%s"
+PAGE = "module-%d.html?etape=%s"   # pas d'ancre : l'application prendrait le lien pour une étape à elle
 
 
 def _json(donnees):

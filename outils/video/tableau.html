@@ -1,0 +1,127 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8">
+<style>
+/* Tableau animé des tutos Python : repris des tutos de Terminale (mathnexus-terminale/outils/video), avec un éditeur,
+   un tableau de variables et une console. Rendu déterministe : rendre(t) dessine l'image à l'instant t. */
+@font-face{font-family:Caveat;font-weight:500;src:url(polices/caveat-latin-500-normal.woff2)}
+@font-face{font-family:Caveat;font-weight:700;src:url(polices/caveat-latin-700-normal.woff2)}
+@font-face{font-family:Kalam;font-weight:400;src:url(polices/kalam-latin-400-normal.woff2)}
+*{box-sizing:border-box}
+html,body{margin:0;width:1280px;height:720px;overflow:hidden}
+body{background:#fbfcfe;font-family:Caveat,'DejaVu Sans',sans-serif;color:#1c3bb0;
+  background-image:linear-gradient(#e6ebf5 1px,transparent 1px),linear-gradient(90deg,#e6ebf5 1px,transparent 1px);background-size:26px 26px}
+#titre{position:absolute;left:30px;top:10px;font-size:42px;font-weight:700;color:#bd1f2b;line-height:1.1;border-bottom:2px solid #bd1f2b;padding:0 4px 2px 0}
+#signature{position:absolute;right:30px;top:12px;font-family:Kalam,sans-serif;font-size:18px;color:#0a7441}
+#section{position:absolute;right:30px;top:38px;font-family:Kalam,sans-serif;font-size:16px;color:#5d6780}
+#scene{position:absolute;inset:0}
+.o{position:absolute;white-space:nowrap}
+.ec{font-weight:500;line-height:1.25}.gras{font-weight:700}
+.rouge{color:#bd1f2b}.vert{color:#0a7441}.bleu{color:#1c3bb0}.noir{color:#1b2233}.orange{color:#b15c00}
+.mono{font-family:'DejaVu Sans Mono',monospace;font-size:.82em}
+.cadre{border:2.5px solid currentColor;border-radius:8px;background:#fff;padding:6px 16px}
+.panneau{background:#fff;border:2px solid #c3cde3;border-radius:10px;box-shadow:0 4px 14px rgba(20,30,60,.08)}
+.panneau .tete{font-family:Kalam,sans-serif;font-size:18px;color:#5d6780;padding:5px 16px;border-bottom:2px solid #e3e9f5}
+.code{font-family:'DejaVu Sans Mono',monospace;color:#1b2233;white-space:pre}
+.code .l{position:relative;padding:0 14px 0 0;border-left:7px solid transparent}
+.code .l.hl{background:#fff1c9;border-left-color:#b15c00}
+.code .n{display:inline-block;width:1.9em;text-align:right;color:#8b95ab;margin-right:.7em;font-size:.8em}
+.code .kw{color:#8a2fa0;font-weight:700}.code .fn{color:#1c3bb0}.code .nb{color:#b15c00}
+.code .esp{background:#ffd76a;color:#8a5a00;border-radius:4px}
+.code .m-rouge{box-shadow:0 0 0 3px #bd1f2b;border-radius:5px}
+.code .m-barre{position:relative}.code .m-barre::after{content:'';position:absolute;left:-4px;right:-4px;top:48%;height:4px;background:#bd1f2b;transform:rotate(-14deg)}
+.code .curseur{display:inline-block;width:3px;height:1.05em;background:#1c3bb0;vertical-align:-.18em}
+.vars{display:flex;gap:26px;padding:18px 22px}
+.vars .v{text-align:center;font-family:'DejaVu Sans Mono',monospace;font-size:24px;color:#5d6780}
+.vars .b{margin-top:6px;min-width:120px;height:74px;line-height:70px;border:2.5px solid #9aa6c2;border-radius:10px;font-size:42px;font-weight:700;color:#1c3bb0;background:#fff}
+.console{background:#1b2233;color:#f4f7ff;font-family:'DejaVu Sans Mono',monospace;border-radius:0 0 8px 8px;padding:12px 20px;font-size:32px;line-height:1.4;white-space:pre}
+.col{border-radius:8px 8px 0 0;border:2.5px solid #0a7441;background:#dff1e6}
+#pause{position:absolute;left:50%;top:80%;transform:translate(-50%,-50%);width:820px;background:#1b2233;color:#fff;border-radius:14px;padding:18px 30px;
+  box-shadow:0 20px 50px rgba(0,0,0,.35);font-family:Kalam,sans-serif;font-size:27px;line-height:1.35;display:none}
+#pause .t{font-family:Caveat,sans-serif;font-size:42px;font-weight:700;color:#ffd76a;margin-bottom:2px}
+#pause .barre{height:8px;border-radius:4px;background:#3a455e;margin-top:14px;overflow:hidden}
+#pause .barre i{display:block;height:100%;background:#ffd76a}
+svg#traits{position:absolute;inset:0;width:1280px;height:720px;pointer-events:none;overflow:visible}
+</style></head><body>
+<div id="titre"></div><div id="signature">Tuto MathNexus</div><div id="section"></div>
+<div id="scene"></div><svg id="traits"></svg>
+<div id="pause"><div class="t"></div><div class="m"></div><div class="barre"><i></i></div></div>
+<script>
+let PLAN = null;
+const COUL = {rouge:'#bd1f2b', vert:'#0a7441', bleu:'#1c3bb0', orange:'#b15c00', gris:'#7a849c'};
+const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const riche = s => String(s).split(/(`[^`]*`)/).map(x => x.startsWith('`') && x.length > 1 ? '<span class="mono">' + esc(x.slice(1, -1)) + '</span>' : esc(x)).join('');
+const cl = p => Math.max(0, Math.min(1, p)), lisse = p => p < .5 ? 2*p*p : 1 - Math.pow(-2*p + 2, 2)/2;
+const neuf = (cls, a, scene) => { const e = document.createElement('div'); e.className = 'o ' + cls; e.style.left = a.x + 'px'; e.style.top = a.y + 'px'; if (a.w) e.style.width = a.w + 'px'; scene.appendChild(e); return e; };
+const svgEl = (n, at, par) => { const e = document.createElementNS('http://www.w3.org/2000/svg', n); for (const k in at) e.setAttribute(k, at[k]); par.appendChild(e); return e; };
+function charger(plan){ PLAN = plan; document.getElementById('titre').textContent = plan.titre || ''; }
+
+function rendre(t){
+  const scene = document.getElementById('scene'), svg = document.getElementById('traits'), O = {};
+  scene.innerHTML = ''; svg.innerHTML = '';
+  let section = '', pause = null;
+  for (const b of PLAN.beats) if (b.debut <= t) section = b.section || '';
+  document.getElementById('section').textContent = section;
+  for (const a of PLAN.actions){
+    if (a.debut > t) break;
+    const p = a.duree > 0 ? cl((t - a.debut) / a.duree) : 1;
+    appliquer(a, p, O, scene, svg);
+    if (a.type === 'pause' && t < a.debut + a.duree) pause = {a, p};
+  }
+  for (const k in O) if (O[k].dessine) O[k].dessine();
+  const z = document.getElementById('pause'); z.style.display = pause ? 'block' : 'none';
+  if (pause){ z.querySelector('.t').textContent = pause.a.titre; z.querySelector('.m').innerHTML = riche(pause.a.texte); z.querySelector('.barre i').style.width = 100*(1 - pause.p) + '%'; }
+}
+
+// une ligne de code en couleurs ; marques : [debut, fin, style] en numéros de caractères
+function colorer(s, marques){
+  const cls = Array(s.length).fill('');
+  for (const m of s.matchAll(/\b(for|in|if|while|def|return)\b/g)) for (let i = 0; i < m[0].length; i++) cls[m.index + i] = 'kw';
+  for (const m of s.matchAll(/\b(print|range|int|input)\b/g)) for (let i = 0; i < m[0].length; i++) cls[m.index + i] = 'fn';
+  for (const m of s.matchAll(/\b\d+\b/g)) for (let i = 0; i < m[0].length; i++) cls[m.index + i] = 'nb';
+  let h = '', i = 0;
+  const debutDe = i => marques.find(m => m[0] === i);
+  const morceau = (a, b) => { let r = ''; for (let j = a; j < b;){ let k = j; while (k < b && cls[k] === cls[j]) k++; const x = esc(s.slice(j, k)); r += cls[j] ? '<span class="' + cls[j] + '">' + x + '</span>' : x; j = k; } return r; };
+  while (i < s.length){ const m = debutDe(i);
+    if (m){ h += '<span class="' + (m[2] === 'espaces' ? 'esp' : 'm-' + m[2]) + '">' + (m[2] === 'espaces' ? '·'.repeat(m[1] - m[0]) : morceau(m[0], m[1])) + '</span>'; i = m[1]; }
+    else { let k = i; while (k < s.length && !debutDe(k)) k++; h += morceau(i, k); i = k; } }
+  return h;
+}
+
+function appliquer(a, p, O, scene, svg){
+  const o = O[a.id];
+  switch (a.type){
+    case 'ecrire': { const e = neuf('ec ' + a.couleur + (a.gras ? ' gras' : '') + (a.cadre ? ' cadre' : ''), a, scene);
+      e.style.fontSize = a.taille + 'px'; e.innerHTML = riche(a.texte);
+      if (a.cadre) e.style.opacity = lisse(p); else if (p < 1) e.style.clipPath = 'inset(-30px ' + (100 - 100*lisse(p)) + '% -30px -12px)';
+      O[a.id] = {el: e}; break; }
+    case 'editeur': { const e = neuf('panneau', a, scene); e.style.opacity = lisse(p);
+      e.innerHTML = '<div class="tete">' + esc(a.nom) + '</div><div class="code" style="font-size:' + a.taille + 'px;line-height:' + a.pas + 'px;padding:12px 0;height:' + (a.lignes*a.pas + 24) + 'px"></div>';
+      const E = {el: e, L: [], hl: null, marques: {}, curseur: null};
+      E.dessine = () => { e.lastChild.innerHTML = E.L.map((s, i) => '<div class="l' + (E.hl === i + 1 ? ' hl' : '') + '"><span class="n">' + (i + 1) + '</span>' + colorer(s, E.marques[i + 1] || []) + (E.curseur === i + 1 ? '<span class="curseur"></span>' : '') + '</div>').join(''); };
+      O[a.id] = E; break; }
+    case 'tape': { const k = Math.round(a.texte.length * p); o.L[a.n - 1] = a.texte.slice(0, k); o.curseur = p < 1 ? a.n : null; break; }
+    case 'indente': { const s = o.L[a.n - 1].trimStart(); o.L[a.n - 1] = ' '.repeat(Math.round(a.espaces * lisse(p))) + s; break; }
+    case 'hl': o.hl = a.n; break;
+    case 'marque': (o.marques[a.n] = o.marques[a.n] || []).push([a.de, a.a_, a.style]); break;
+    case 'demarque': o.marques = {}; break;
+    case 'variables': { const e = neuf('panneau', a, scene); e.style.opacity = lisse(p);
+      const V = {el: e, v: a.noms.map(n => [n, '', 0])};
+      V.dessine = () => { e.innerHTML = '<div class="tete">Les variables</div><div class="vars">' + V.v.map(([n, v, f]) => '<div class="v">' + esc(n) + '<div class="b" style="background:rgba(255,215,106,' + (.85*f) + ');border-color:' + (f > 0 ? '#b15c00' : '#9aa6c2') + '">' + esc(v) + '</div></div>').join('') + '</div>'; };
+      O[a.id] = V; break; }
+    case 'vaut': { const v = o.v.find(x => x[0] === a.nom); v[1] = a.valeur; v[2] = 1 - lisse(p); break; }
+    case 'console': { const e = neuf('panneau', a, scene); e.style.opacity = lisse(p);
+      const C = {el: e, L: []}; C.dessine = () => { e.innerHTML = '<div class="tete">L\'écran</div><div class="console" style="height:' + a.h + 'px">' + C.L.map(esc).join('\n') + '</div>'; };
+      O[a.id] = C; break; }
+    case 'affiche': o.L.push(a.texte); break;
+    case 'vide': o.L = []; break;
+    case 'colonne': { const h = a.h * lisse(p), e = neuf('col', {x: a.x, y: a.y - h, w: a.w}, scene); e.style.height = h + 'px';
+      const g = neuf('ec noir gras', {x: a.x, y: a.y - h - 48, w: a.w}, scene); g.style.cssText += 'text-align:center;font-size:34px;opacity:' + p; g.textContent = a.haut;
+      const b = neuf('ec', {x: a.x - 30, y: a.y + 6, w: a.w + 60}, scene); b.style.cssText += 'text-align:center;font-size:30px;opacity:' + p; b.textContent = a.bas;
+      O[a.id] = {el: {remove(){ e.remove(); g.remove(); b.remove(); }, style: {set opacity(v){ e.style.opacity = g.style.opacity = b.style.opacity = v; }}}}; break; }
+    case 'trait': case 'fleche': { const g = svgEl('g', {}, svg), pa = svgEl('path', {d: 'M' + a.x1 + ',' + a.y1 + ' L' + a.x2 + ',' + a.y2, stroke: COUL[a.couleur], 'stroke-width': a.epaisseur, 'stroke-linecap': 'round', fill: 'none'}, g);
+      const L = pa.getTotalLength(); pa.setAttribute('stroke-dasharray', L); pa.setAttribute('stroke-dashoffset', L*(1 - lisse(p)));
+      if (a.type === 'fleche' && p >= 1){ const n = Math.atan2(a.y2 - a.y1, a.x2 - a.x1), s = 14, q = d => (a.x2 - s*Math.cos(n + d)) + ',' + (a.y2 - s*Math.sin(n + d)); svgEl('path', {d: 'M' + a.x2 + ',' + a.y2 + ' L' + q(-.45) + ' L' + q(.45) + 'Z', fill: COUL[a.couleur]}, g); }
+      O[a.id] = {el: {remove(){ g.remove(); }, style: {set opacity(v){ g.setAttribute('opacity', v); }}}}; break; }
+    case 'efface': for (const k of a.ids === 'tout' ? Object.keys(O).filter(k => !a.garder.includes(k)) : a.ids){ if (!O[k]) continue; if (p >= 1){ O[k].el.remove(); delete O[k]; } else O[k].el.style.opacity = 1 - p; } break;
+  }
+}
+</script></body></html>

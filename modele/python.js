@@ -1,6 +1,9 @@
 /* Les trois outils du parcours : le programme pas à pas, les prédictions et les ateliers « programme ».
    Aucune dépendance. Python est exécuté dans un fil séparé, par le fichier atelier-worker.js du moteur. */
 (function () {
+  // module-1.html?etape=<clé> (lien venu de l'application) : ouvrir cette étape. site.js écoute l'ancre.
+  var voulue = new URLSearchParams(location.search).get('etape');
+  if (voulue && document.getElementById(voulue)) location.hash = voulue;
   var PREFIXE = 'python-';
   function el(balise, classe, texte) {
     var e = document.createElement(balise);
