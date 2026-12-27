@@ -24,6 +24,8 @@ Si les deux s'opposent, son apprentissage passe d'abord. Tout est en français s
 pip install -r requirements.txt
 python outils/verifier_etapes.py      # exécute tout le code du cours, les corrigés, et essaie le paquet
 moteur verifier
+python outils/paquet_relecture.py      # le paquet envoyé en brouillon dans MathNexus (étapes écrites, brouillons compris)
+python outils/video/tuto.py outils/video/tutos/<clé>.py   # la vidéo, voix gratuite (pip install edge-tts soundfile numpy)
 moteur construire --brouillons        # aperçu dans _apercu/
 cd _apercu && python -m http.server   # http://localhost:8000
 ```
@@ -38,7 +40,8 @@ contenu/_harnais.py       le banc d'essai des ateliers, le même dans le navigat
 contenu/exercices/        les prédictions, au format 4 : écrites une fois pour le site et pour l'application
 contenu/pages.py          l'accueil et python.json (données lues par modele/python.js)
 modele/                   python.js et python.css
-outils/video/scripts/     les scripts vidéo, à valider avant production
+outils/video/             la fabrique des vidéos (éditeur, variables, console) ; scripts/ à valider avant production
+videos/                   les vidéos et leurs sous-titres
 ```
 
 Le site publié montre les étapes `publie`. Les brouillons sont dans `/apercu/`, sans lien depuis l'accueil.
@@ -53,8 +56,15 @@ Modèle : `py-boucle-for` dans `contenu/module1.py`. Ajouter ses corrigés dans 
 - L'atelier du moteur teste des fonctions, pas un programme avec `input` et `print` : d'où `programme`.
 - La v0.7.0 n'a pas d'étiquette : `requirements.txt` épingle son commit.
 
+## Envoi vers MathNexus
+
+Après chaque fusion ici, lancer « Relais Python » dans `mathnexus-terminale` (il a déjà la clé). Le paquet arrive **en brouillon** :
+Alseny le relit et le publie dans l'application. Tant qu'il reste des brouillons, vidéos et ateliers sont lus dans `/apercu/`.
+Un lien vers l'atelier s'écrit `module-1.html?etape=<clé>` : avec une ancre, l'application le prendrait pour une étape à elle.
+
 ## État
 
-- 27/12/2026 : plan accepté, test de niveau passé (1.1, 1.2, 1.3 sautées). **Étape pilote 1.7 écrite, en brouillon** :
-  Alseny la suit, dit ce qui n'est pas clair, puis on fixe le modèle. Script vidéo à valider.
-- L'envoi du paquet vers MathNexus reste à brancher, au moment de la première publication.
+- 27/12/2026 : plan accepté, test de niveau passé (1.1, 1.2, 1.3 sautées). **Étape pilote 1.7 écrite, en brouillon, avec sa vidéo** :
+  Alseny la suit, dit ce qui n'est pas clair, puis on fixe le modèle.
+- Alseny a demandé (27/12) de fusionner directement ici et d'envoyer en brouillon dans l'application, où il valide.
+- Pages doit être activé une fois (Settings, Pages, Source : GitHub Actions), sinon ni vidéo ni atelier.

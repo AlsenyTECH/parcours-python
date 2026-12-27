@@ -1,0 +1,153 @@
+WEBVTT
+
+1
+00:00:00.600 --> 00:00:02.897
+Awa économise pour son transport.
+
+2
+00:00:02.897 --> 00:00:08.675
+Mille francs la première semaine, deux mille la deuxième, trois mille la troisième.
+
+3
+00:00:08.675 --> 00:00:10.555
+Combien a-t-elle à la fin ?
+
+4
+00:00:11.455 --> 00:00:14.960
+On peut écrire une ligne par semaine. Mais regarde :
+
+5
+00:00:14.960 --> 00:00:18.735
+ces lignes se ressemblent toutes, seul un nombre change.
+
+6
+00:00:18.735 --> 00:00:22.577
+Et pour une année entière, il en faudrait cinquante-deux.
+
+7
+00:00:23.477 --> 00:00:26.873
+Quand seul un nombre change, on utilise une boucle.
+
+8
+00:00:26.873 --> 00:00:32.200
+Pour i dans l'intervalle de un à quatre, quatre non compris : ajoute i au total.
+
+9
+00:00:33.800 --> 00:00:38.111
+Ces quatre espaces sont importants. Ils disent à Python :
+
+10
+00:00:38.111 --> 00:00:40.910
+cette ligne fait partie de la boucle.
+
+11
+00:00:40.910 --> 00:00:43.935
+La ligne print, elle, n'est pas décalée.
+
+12
+00:00:43.935 --> 00:00:45.826
+Elle est après la boucle.
+
+13
+00:00:46.726 --> 00:00:48.968
+Exécutons ligne par ligne.
+
+14
+00:00:48.968 --> 00:00:51.296
+Au départ, total vaut zéro.
+
+15
+00:00:52.196 --> 00:00:54.259
+Premier tour : i vaut un.
+
+16
+00:00:54.259 --> 00:00:56.899
+Total devient zéro plus un : un.
+
+17
+00:00:57.799 --> 00:01:00.028
+Deuxième tour : i vaut deux.
+
+18
+00:01:00.028 --> 00:01:02.814
+Total devient un plus deux : trois.
+
+19
+00:01:03.714 --> 00:01:06.173
+Troisième tour : i vaut trois.
+
+20
+00:01:06.173 --> 00:01:09.207
+Total devient trois plus trois : six.
+
+21
+00:01:10.107 --> 00:01:12.334
+Python revient à la ligne for.
+
+22
+00:01:12.334 --> 00:01:17.900
+Il n'y a plus de valeur, car quatre n'est jamais pris. La boucle est finie.
+
+23
+00:01:18.800 --> 00:01:22.799
+Seulement maintenant, on arrive à print. À toi :
+
+24
+00:01:22.799 --> 00:01:24.633
+que va-t-il afficher ?
+
+25
+00:01:24.633 --> 00:01:26.549
+Mets la vidéo en pause.
+
+26
+00:01:34.649 --> 00:01:41.950
+Six. Une seule fois. Si tu as répondu un, deux, trois, tu as donné les valeurs de i.
+
+27
+00:01:41.950 --> 00:01:45.166
+Mais le programme n'affiche jamais i.
+
+28
+00:01:46.066 --> 00:01:48.025
+Changeons une seule chose :
+
+29
+00:01:48.025 --> 00:01:51.001
+décalons print de quatre espaces. À toi :
+
+30
+00:01:51.001 --> 00:01:53.469
+que va-t-il afficher, maintenant ?
+
+31
+00:02:01.569 --> 00:02:03.773
+Un, puis trois, puis six.
+
+32
+00:02:04.673 --> 00:02:08.911
+Print est dans la boucle, donc il s'exécute à chaque tour.
+
+33
+00:02:08.911 --> 00:02:10.738
+On voit le total grandir.
+
+34
+00:02:11.638 --> 00:02:16.600
+Retiens ceci. Avant la boucle, on met le total à zéro.
+
+35
+00:02:16.600 --> 00:02:18.989
+Dans la boucle, on ajoute.
+
+36
+00:02:18.989 --> 00:02:21.562
+Après la boucle, on affiche.
+
+37
+00:02:22.462 --> 00:02:26.694
+Et devant une boucle, la première question à te poser est toujours la même :
+
+38
+00:02:26.694 --> 00:02:28.865
+cette ligne est-elle dedans, ou après ?

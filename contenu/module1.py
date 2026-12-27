@@ -2,7 +2,7 @@
 import os
 import sys
 
-from moteur.blocs import a_retenir, etape, exercice, master, methode, qcm, retenir, tableau, video_attente
+from moteur.blocs import a_retenir, etape, exercice, master, methode, qcm, retenir, tableau, video
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from _briques import code, ecran, exemple, pas_a_pas, prediction, programme  # noqa: E402
@@ -29,7 +29,7 @@ FOR_ENTREE = qcm("entree", [
 FOR_COMPRENDRE = r"""
 <p class="lead"><strong>Cela me sert à</strong> additionner un nombre connu de valeurs : les notes d'un élève pour sa
 moyenne, les douze mensualités d'une année scolaire dans NexusEcole, ou une somme \(\sum\) dans un cours de maths.</p>
-""" + video_attente("La boucle for : dans la boucle, ou après ?") + r"""
+""" + video("py-boucle-for.mp4", "La boucle <code>for</code> : dans la boucle, ou après ?", "2 min 32") + r"""
 <h3>Le problème</h3>
 <p>Awa économise pour son transport : 1 000 F la première semaine, 2 000 F la deuxième, 3 000 F la troisième.
 Combien a-t-elle à la fin ? Sans boucle, on écrit une ligne par semaine :</p>
