@@ -1,0 +1,2 @@
+# Le moteur de contenu MathNexus, à une version épinglée. Ce commit est la v0.7.0, qui n'a pas encore d'étiquette.
+mathnexus-moteur @ git+https://github.com/AlsenyTECH/mathnexus-moteur@e305ad6e1ce410f3580ac0e59e9b04102e7dd3d0

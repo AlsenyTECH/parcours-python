@@ -1,0 +1,30 @@
+{
+ "titre": "Une boucle vide",
+ "niveau": 2,
+ "enonce": "<p>Qu'affiche ce programme ?</p><pre>total = 0\nfor i in range(3, 3):\n    total = total + 100\nprint(total)</pre>",
+ "indices": [
+  "<p>Combien y a-t-il d'entiers à partir de 3 et strictement avant 3 ?</p>"
+ ],
+ "reponse": {
+  "type": "choix",
+  "choix": [
+   {
+    "texte": "<code>100</code>",
+    "retour": "<p>Il faudrait un tour. Entre 3 et 3 exclu, il n'y a aucun entier.</p>"
+   },
+   {
+    "texte": "<code>0</code>",
+    "juste": true
+   },
+   {
+    "texte": "<code>300</code>",
+    "retour": "<p><code>range(3, 3)</code> ne veut pas dire « 3 tours ». Le nombre de tours est 3 − 3 = 0.</p>"
+   },
+   {
+    "texte": "Une erreur",
+    "retour": "<p>Une boucle peut faire zéro tour. Ce n'est pas une erreur, Python passe à la suite.</p>"
+   }
+  ]
+ },
+ "correction": "<p>Le nombre de tours est 3 − 3 = 0 : le corps de la boucle ne s'exécute jamais, et <code>total</code> garde sa valeur de départ. C'est le cas d'un élève qui n'a encore aucune note.</p>"
+}

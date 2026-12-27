@@ -1,0 +1,95 @@
+/* Ajouts propres au parcours Python */
+/* polices embarquées : le site fonctionne hors ligne */
+@font-face{font-family:'Caveat';font-weight:500;font-display:swap;src:url(fonts/caveat-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Caveat';font-weight:700;font-display:swap;src:url(fonts/caveat-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Kalam';font-weight:400;font-display:swap;src:url(fonts/kalam-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Kalam';font-weight:700;font-display:swap;src:url(fonts/kalam-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Source Sans 3';font-weight:400;font-display:swap;src:url(fonts/source-sans-3-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Source Sans 3';font-weight:600;font-display:swap;src:url(fonts/source-sans-3-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Source Sans 3';font-weight:700;font-display:swap;src:url(fonts/source-sans-3-latin-700-normal.woff2) format('woff2')}
+
+/* encadrés */
+.examen{border:2px dashed var(--or);border-radius:4px;background:var(--or-bg);padding:12px 16px}
+.examen .lab{color:var(--or)}
+.examen p,.examen ul,.examen ol{margin:6px 0}
+.examen ul,.examen ol{padding-left:1.3em}
+.methode{border-left:5px solid var(--pen);background:var(--pen-bg);border-radius:0 4px 4px 0;padding:12px 16px}
+.methode .lab{color:var(--pen)}
+.methode ol{margin:6px 0;padding-left:1.4em}
+.methode li{margin:4px 0}
+.fiche .etape-statut{font-size:.85rem}
+.a-venir{border:1px dashed var(--line);border-radius:4px;padding:14px 16px;background:var(--surface)}
+.a-venir .lab{color:var(--muted)}
+
+/* ───────── animateur ───────── */
+.anim{border:2px solid var(--pen);border-radius:4px;background:var(--surface);padding:14px 16px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.anim > .lab{color:var(--pen);margin:0}
+
+/* code et écran */
+.py,.ecran{font-family:var(--f-code);font-size:.9rem;line-height:1.6;border-radius:4px;padding:10px 14px;margin:8px 0;overflow-x:auto;white-space:pre}
+.py{background:var(--code-bg);color:var(--code-fg);border:1px solid var(--code-line)}
+.ecran{background:var(--sortie-bg);color:var(--sortie-fg);border-left:4px solid var(--prof);min-height:2.4em}
+
+/* pas à pas */
+.pas,.prediction,.programme{border:2px solid var(--pen);border-radius:4px;background:var(--surface);padding:14px 16px;margin:14px 0;display:flex;flex-direction:column;gap:10px;min-width:0}
+.pas > .lab,.prediction > .lab{color:var(--pen);margin:0}
+.pas-scene{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px}
+.pas-code{overflow-x:auto;background:var(--code-bg);border:1px solid var(--code-line);border-radius:4px;padding:8px 0;align-self:start}
+.pas-ligne{display:flex;gap:10px;padding:3px 12px;border-left:4px solid transparent;white-space:pre;font-size:.92rem}
+.pas-ligne code{font-family:var(--f-code);color:var(--code-fg);background:none;padding:0}
+.pas-no{color:var(--muted);min-width:1.2em;text-align:right;font-family:var(--f-code)}
+.pas-ligne.ici{background:var(--or-bg);border-color:var(--or)}
+.pas-titre{margin:0 0 4px;font-weight:700;font-size:.9rem}
+.pas-vars{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;min-height:2.3em}
+.pas-var{display:inline-flex;gap:8px;border:1.5px solid var(--line);border-radius:4px;padding:3px 10px;font-family:var(--f-code);font-size:.9rem}
+.pas-var.change{border-color:var(--or);background:var(--or-bg)}
+.pas-vide{color:var(--muted);font-size:.92rem}
+.pas .ecran{margin:0}
+.pas-dit{margin:0;font-weight:600;min-height:1.6em}
+
+/* prédictions */
+.prediction p{margin:4px 0}
+.prediction pre{font-family:var(--f-code);font-size:.9rem;line-height:1.6;background:var(--code-bg);color:var(--code-fg);border:1px solid var(--code-line);border-radius:4px;padding:10px 14px;margin:6px 0;overflow-x:auto}
+.pred-choix{display:flex;flex-direction:column;gap:8px}
+.pred-c{text-align:left;min-height:44px;border:1.5px solid var(--line);border-radius:4px;background:var(--paper);padding:8px 14px;cursor:pointer}
+.pred-c:hover:not(:disabled){border-color:var(--pen)}
+.pred-c:disabled{cursor:default}
+.pred-c.juste{border-color:var(--prof);background:var(--prof-bg)}
+.pred-c.faux{border-color:var(--rouge);background:var(--rouge-bg)}
+.pred-retour:empty,.pred-indices:empty{display:none}
+.pred-retour{border-left:4px solid;padding:8px 12px}
+.pred-retour.juste{border-color:var(--prof);background:var(--prof-bg)}
+.pred-retour.faux{border-color:var(--rouge);background:var(--rouge-bg)}
+.prediction .btn{align-self:flex-start}
+
+/* ateliers « programme » */
+.programme{border-color:var(--prof)}
+.programme > .lab{color:var(--prof);margin:0}
+.programme p,.programme ul{margin:2px 0}
+.programme ul{padding-left:1.3em}
+.programme .at-tests{padding-left:0}
+.prog-clavier{display:flex;flex-direction:column;gap:4px;font-size:.92rem;color:var(--muted)}
+.prog-clavier textarea{max-width:16em;min-height:0}
+.prog-erreur code{display:block;white-space:pre-wrap;font-family:var(--f-code);color:var(--rouge)}
+.prog-corrige > summary{cursor:pointer;font-weight:700;color:var(--pen);padding:6px 0}
+
+/* accueil : les modules */
+.mods{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin:18px 0 0}
+.mod-carte{border:1px solid var(--line);border-radius:4px;background:var(--surface);padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.mod-carte h3{margin:0;font-size:1.15rem;line-height:1.25}
+.mod-carte h3 a{text-decoration:none;color:var(--ink)}
+.mod-carte h3 a:hover{color:var(--pen)}
+.mod-carte .mod-num{font-family:var(--f-hand);font-weight:700;color:var(--rouge);font-size:1.7rem;margin-right:6px}
+.mod-carte p{margin:0;color:var(--muted);font-size:.95rem}
+.mod-carte ol{margin:0;padding-left:0;list-style:none;font-size:.93rem;display:flex;flex-direction:column;gap:2px}
+.mod-carte li{display:flex;gap:6px;align-items:baseline}
+.mod-carte li a{color:var(--ink);text-decoration:none}
+.mod-carte li a:hover{color:var(--pen);text-decoration:underline}
+.mod-carte li .n{color:var(--muted);font-variant-numeric:tabular-nums;min-width:2.2em}
+.mod-carte li.redige a{font-weight:700;color:var(--pen)}
+.mod-carte li.fait .n::after{content:" ✓";color:var(--prof);font-weight:700}
+.mod-prog{height:6px;border-radius:3px;background:var(--grid);overflow:hidden}
+.mod-prog i{display:block;height:100%;width:0;background:var(--prof)}
+.mod-prog-txt{font-size:.82rem;color:var(--muted);margin:0}
+.bandeau{background:var(--or-bg);border:1px solid var(--or);border-radius:4px;padding:10px 14px}
+@media (max-width:720px){.pas-scene{grid-template-columns:minmax(0,1fr)}}

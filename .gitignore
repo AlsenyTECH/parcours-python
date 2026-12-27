@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.venv/
+_site/
+_apercu/
+_paquet/
+node_modules/

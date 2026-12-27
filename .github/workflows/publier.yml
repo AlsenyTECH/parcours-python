@@ -1,0 +1,50 @@
+# Vérifie le parcours, construit le site et le publie sur GitHub Pages.
+# Réglage nécessaire, une fois : Settings, Pages, Source : « GitHub Actions ».
+name: Publier le site
+
+on:
+  push:
+    branches: [main]
+  pull_request:          # sur une demande de fusion : vérifie et construit, ne publie pas
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  construire:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -r requirements.txt
+      - name: Exécuter le code du cours et les corrigés
+        run: python outils/verifier_etapes.py
+      - run: moteur verifier
+      - name: Construire le site, et l'aperçu des brouillons dans /apercu/
+        run: |
+          moteur construire
+          moteur construire --brouillons --sortie _site/apercu
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  publier:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: construire
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploiement.outputs.page_url }}
+    steps:
+      - id: deploiement
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,30 @@
+{
+ "titre": "Une seule borne",
+ "niveau": 1,
+ "enonce": "<p>Qu'affiche ce programme ?</p><pre>for k in range(4):\n    print(k)</pre>",
+ "indices": [
+  "<p><code>range(4)</code> veut dire <code>range(0, 4)</code>.</p>"
+ ],
+ "reponse": {
+  "type": "choix",
+  "choix": [
+   {
+    "texte": "<code>1</code>, puis <code>2</code>, puis <code>3</code>, puis <code>4</code>",
+    "retour": "<p>Avec une seule borne, <code>range</code> commence à 0, pas à 1.</p>"
+   },
+   {
+    "texte": "<code>0</code>, puis <code>1</code>, puis <code>2</code>, puis <code>3</code>",
+    "juste": true
+   },
+   {
+    "texte": "<code>0</code>, puis <code>1</code>, puis <code>2</code>, puis <code>3</code>, puis <code>4</code>",
+    "retour": "<p>Il y a 4 tours, pas 5. La borne 4 n'est jamais prise.</p>"
+   },
+   {
+    "texte": "<code>4</code>",
+    "retour": "<p><code>range(4)</code> n'est pas le nombre 4 : c'est la suite des entiers de 0 à 3.</p>"
+   }
+  ]
+ },
+ "correction": "<p><code>range(4)</code> veut dire <code>range(0, 4)</code> : on part de 0 et on s'arrête avant 4. Cela fait bien 4 tours.</p>"
+}
