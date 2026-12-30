@@ -1,0 +1,42 @@
+{
+ "titre": "Le nombre d'admis",
+ "niveau": 2,
+ "enonce": "<p>Pour un conseil de classe, on veut le nombre d'admis. Le programme demande le nombre d'élèves,\npuis la moyenne de chacun, et affiche combien ont <strong>au moins 10</strong>.</p><p>Affiche un seul nombre : le nombre d'admis.</p>",
+ "indices": [
+  "<p>Ici on ne fait pas la somme des moyennes : on compte. De combien augmente le compteur, et quand ?</p>",
+  "<p>Un <code>if</code> dans la boucle, donc deux décalages : 4 espaces pour le <code>if</code>, 8 pour ce qu'il commande.</p>"
+ ],
+ "reponse": {
+  "type": "programme",
+  "depart": "n = int(input(\"Combien d'élèves ? \"))\n# À toi\n",
+  "entrees": [4, 12, 9.5, 10, 7],
+  "cas": [
+   {
+    "nom": "4 élèves : 12, 9.5, 10, 7",
+    "entrees": [4, 12, 9.5, 10, 7],
+    "nombres": [2],
+    "attendu": "2 (10 est admis)"
+   },
+   {
+    "nom": "Tous admis",
+    "entrees": [2, 10, 20],
+    "nombres": [2],
+    "attendu": "2"
+   },
+   {
+    "nom": "Aucun admis",
+    "entrees": [3, 9.99, 0, 5],
+    "nombres": [0],
+    "attendu": "0"
+   },
+   {
+    "nom": "Classe vide",
+    "entrees": [0],
+    "nombres": [0],
+    "attendu": "0"
+   }
+  ],
+  "exige": ["for"]
+ },
+ "correction": "<pre>n = int(input(&quot;Combien d&#x27;élèves ? &quot;))\nadmis = 0\nfor i in range(n):\n    moyenne = float(input(&quot;Moyenne : &quot;))\n    if moyenne &gt;= 10:\n        admis = admis + 1\nprint(&quot;Admis :&quot;, admis)</pre><p>Avec <code>&gt;</code> au lieu de <code>&gt;=</code>, l'élève qui a exactement 10 serait oublié. C'est le cas limite à toujours tester.</p>"
+}

@@ -88,10 +88,17 @@
     plus.hidden = !(x.indices || []).length;
     hote.replaceChildren(tete, html('pred-enonce', x.enonce), choix, retour, indices, plus);
   }
+  // La classe « atelier » dit au site que l'étape n'est validée qu'avec cet atelier réussi.
+  document.querySelectorAll('.compte').forEach(function (h) { h.classList.add('atelier'); });
   var places = document.querySelectorAll('[data-composant="exercice"]');
   if (places.length) charger().then(function (d) {
     document.querySelectorAll('section.lesson').forEach(function (s) {
-      s.querySelectorAll('[data-composant="exercice"]').forEach(function (h, i) { prediction(h, d.exercices[h.dataset.cle], i + 1); });
+      var numeros = { choix: 0, programme: 0 };
+      s.querySelectorAll('[data-composant="exercice"]').forEach(function (h) {
+        var x = d.exercices[h.dataset.cle], sorte = x.reponse.type;
+        (sorte === 'programme' ? atelier : prediction)(h, x, ++numeros[sorte]);
+        if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([h]).catch(function () {});
+      });
     });
   }, function () {
     places.forEach(function (h) { h.textContent = 'Exercice non chargé : ouvre le site en ligne, ou recharge la page.'; });
@@ -132,19 +139,23 @@
     p.append(el('p', '', (e.ligne ? 'Ligne ' + e.ligne + '. ' : '') + (MOTS[e.type] ? e.type + ' : ' + MOTS[e.type] + '.' : 'Lis le type, puis la ligne, puis le message.')));
     return p;
   }
-  document.querySelectorAll('[data-programme]').forEach(function (hote) {
-    var d = JSON.parse(hote.dataset.programme), cle = 'programme-' + d.id;
-    hote.querySelector('.prog-statique').remove();
-    var corrige = hote.querySelector('.prog-corrige');
-    if (corrige) corrige.hidden = !lire(cle + '-essai');
-    // Dans un exercice, la correction attend elle aussi un premier test.
-    var exo = hote.closest('.exo');
-    if (!corrige && exo) {
-      corrige = Array.prototype.filter.call(exo.querySelectorAll('details'), function (x) { return /correction/i.test(x.querySelector('summary').textContent); })[0];
-      if (corrige) corrige.hidden = !lire(cle + '-essai');
-    }
-    // La classe « atelier » dit au site que l'étape n'est validée qu'avec cet atelier réussi.
-    if (d.valide) hote.classList.add('atelier');
+  function atelier(hote, x, numero) {
+    var d = x.reponse, cle = 'programme-' + hote.dataset.cle, vus = 0;
+    d.entrees = d.entrees || [];
+    var valide = !!hote.closest('.compte');
+    hote.className = 'programme';
+    var indices = el('div', 'pred-indices');
+    var plus = bouton('Un indice', 'btn ghost', function () {
+      indices.append(html('', x.indices[vus++]));
+      if (vus >= x.indices.length) plus.hidden = true; else plus.textContent = 'Un autre indice';
+    });
+    plus.hidden = !(x.indices || []).length;
+    // Le corrigé attend un premier test.
+    var corrige = el('details', 'prog-corrige');
+    corrige.append(el('summary', '', 'Voir le corrigé'), html('', x.correction));
+    corrige.hidden = !lire(cle + '-essai');
+    hote.replaceChildren(el('p', 'lab', 'Atelier ' + numero + ' : ' + x.titre + ' (' + NIVEAUX[x.niveau || 1].toLowerCase() + ')'),
+      html('pred-enonce', x.enonce));
 
     var zone = el('textarea', 'at-code'); zone.value = lire(cle) || d.depart; zone.spellcheck = false;
     zone.rows = d.depart.split('\n').length + 5; zone.setAttribute('aria-label', 'Ton programme Python');
@@ -167,29 +178,30 @@
     var res = el('div', 'atelier-res'); res.hidden = true;
     var b1 = bouton('Exécuter', 'btn ghost', function () {
       lancer('jouer', [zone.value, clavier.value.split('\n').map(function (s) { return s.trim(); }).filter(Boolean)], function (r) {
-        res.append(el('p', 'lab', "L'écran"), el('pre', 'ecran', r.tout || '(rien)'));
+        res.append(el('p', 'lab', "L'écran"), el('pre', 'ecran', r.ecran || '(rien)'));
+        if (r.coupe) res.append(el('p', 'at-info', 'Affichage trop long : la suite est coupée.'));
         if (r.erreur) res.append(erreur(r.erreur));
         else if (r.reste) res.append(el('p', 'at-info', 'Ton programme n\'a pas lu toutes les valeurs : il en reste ' + r.reste + '.'));
       });
     });
     var b2 = bouton('Tester mon programme', 'btn', function () {
-      lancer('rapport', [zone.value, d.cas, d.exige, d.interdit], function (r) {
-        var ok = r.cas.filter(function (c) { return c.ok; }).length, tout = ok === r.cas.length && !r.consigne;
+      lancer('rapport', [zone.value, d.cas, d.exige || [], d.interdit || [], d.entrees], function (r) {
+        var ok = r.cas.filter(function (c) { return c.ok; }).length, tout = r.reussi;
         res.append(el('p', tout ? 'at-ok' : 'at-ko', ok + ' essai' + (ok > 1 ? 's réussis' : ' réussi') + ' sur ' + r.cas.length));
         if (r.consigne) res.append(el('p', 'at-ko', r.consigne));
         var ul = el('ul', 'at-tests');
         r.cas.forEach(function (c) {
           var li = el('li', c.ok ? 'ok' : 'ko'); li.append(el('strong', '', c.nom));
           if (!c.ok) {
-            li.append(el('div', '', 'Attendu : ' + c.attendu), el('div', '', 'Affiché : ' + (c.affiche.trim().replace(/\n/g, ' puis ') || 'rien')));
+            li.append(el('div', '', 'Attendu : ' + c.attendu), el('div', '', 'Obtenu : ' + (c.obtenu.trim().replace(/\n/g, ' puis ') || 'rien')));
             if (c.erreur) li.append(erreur(c.erreur));
             else if (c.reste) li.append(el('div', '', 'Ton programme n\'a pas lu toutes les valeurs : il en reste ' + c.reste + '.'));
           }
           ul.append(li);
         });
         res.append(ul);
-        garder(cle + '-essai', '1'); if (corrige) corrige.hidden = false;
-        if (tout && d.valide && window.MCS) {
+        garder(cle + '-essai', '1'); corrige.hidden = false;
+        if (tout && valide && window.MCS) {
           var manque = window.MCS.etape(hote.closest('section.lesson'), 'atelier');
           res.append(el('p', 'at-ok', manque.length ? 'Il reste le test de sortie (temps 4) pour valider l\'étape.' : 'Étape validée.'));
         }
@@ -197,18 +209,18 @@
     });
     var b3 = bouton('Réinitialiser', 'at-reinit', function () { zone.value = d.depart; garder(cle, d.depart); res.hidden = true; });
     var barre = el('div', 'atelier-b'); barre.append(b1, b2, b3, etat);
-    if (corrige && hote.contains(corrige)) corrige.before(zone, etiquette, barre, res); else hote.append(zone, etiquette, barre, res);
+    hote.append(zone, etiquette, barre, res, indices, plus, corrige);
 
     function lancer(fonction, args, afficher) {
       b1.disabled = b2.disabled = true;
       function fini(message) { b1.disabled = b2.disabled = false; etat.textContent = ''; res.replaceChildren(); res.hidden = false; if (message) res.append(el('p', 'at-ko', message)); }
       charger().then(function (x) {
         // Les arguments passent en JSON, jamais collés dans du code Python.
-        var appel = x.harnais + '\nenvoyer(' + fonction + '(*json.loads(' + JSON.stringify(JSON.stringify(args)) + ')))';
+        var appel = x.harnais + '\nenvoyer("' + fonction + '", json.loads(' + JSON.stringify(JSON.stringify(args)) + '))';
         executer(appel, function (t) { etat.textContent = t; }, function (r) {
           fini(r.erreur); if (!r.erreur) afficher(JSON.parse(r.sortie));
         });
       }).catch(function () { fini("L'atelier n'a pas pu se charger. Ouvre le site en ligne, ou recharge la page."); });
     }
-  });
+  }
 })();

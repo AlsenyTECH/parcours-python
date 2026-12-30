@@ -2,10 +2,10 @@
 import os
 import sys
 
-from moteur.blocs import a_retenir, etape, exercice, master, methode, qcm, retenir, tableau, video
+from moteur.blocs import a_retenir, etape, master, methode, qcm, retenir, tableau, video
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from _briques import code, ecran, exemple, pas_a_pas, prediction, programme  # noqa: E402
+from _briques import code, exemple, pas_a_pas, prediction, programme  # noqa: E402
 
 CORPS = {}
 
@@ -104,27 +104,6 @@ FOR_PREDIRE = r"""
 """ + "".join(prediction(c) for c in (
     "for-somme-apres", "for-somme-dedans", "for-range-seul", "for-pas", "for-remise-a-zero", "for-zero-tour"))
 
-MOYENNE_DEPART = '''n = int(input("Combien de notes ? "))
-total = 0
-
-# 1. Écris une boucle qui fait n tours.
-#    À chaque tour : demande une note, puis ajoute-la au total.
-
-# 2. Après la boucle : affiche la moyenne,
-#    ou « Aucune note » si n vaut 0.
-'''
-
-MOYENNE_CORRIGE = '''n = int(input("Combien de notes ? "))
-total = 0
-for i in range(n):
-    note = float(input("Note : "))
-    total = total + note
-if n == 0:
-    print("Aucune note")
-else:
-    print("Moyenne :", total / n)
-'''
-
 FOR_PROGRAMMER = r"""
 <h3>Le carnet de notes calcule une moyenne</h3>
 <p>C'est le premier vrai travail de ton carnet. Le programme demande combien de notes a l'élève, puis chaque note, et
@@ -132,19 +111,7 @@ affiche la moyenne.</p>
 <p><strong>À savoir :</strong> <code>input</code> renvoie toujours du texte. Tu connais <code>int(…)</code> pour obtenir un
 entier. Pour une note comme 12.5, on utilise <code>float(…)</code>, qui donne un nombre à virgule. En Python, la virgule
 s'écrit avec un point.</p>
-""" + programme("for-moyenne", FOR, 1, r"""
-<p>Complète le programme. Exemple : pour 3 notes, 12 puis 8 puis 16, il affiche 12.0.</p>
-<ul><li>La boucle fait exactement <code>n</code> tours.</li>
-<li>N'affiche qu'un seul nombre : la moyenne.</li>
-<li>Si <code>n</code> vaut 0, affiche <code>Aucune note</code> : on ne divise jamais par zéro.</li></ul>""",
-    MOYENNE_DEPART, [
-        {"nom": "3 notes : 12, 8, 16", "entrees": [3, 12, 8, 16], "nombres": [12], "attendu": "12.0"},
-        {"nom": "1 seule note : 15.5", "entrees": [1, 15.5], "nombres": [15.5], "attendu": "15.5"},
-        {"nom": "Que des zéros", "entrees": [2, 0, 0], "nombres": [0], "attendu": "0.0"},
-        {"nom": "La dernière note compte : 10, 10, 10, 20", "entrees": [4, 10, 10, 10, 20], "nombres": [12.5],
-         "attendu": "12.5"},
-        {"nom": "Aucune note", "entrees": [0], "nombres": [], "contient": "aucune note", "attendu": "Aucune note"},
-    ], entrees=[3, 12, 8, 16], exige=["for"], interdit=["sum"], corrige=MOYENNE_CORRIGE, valide=True) + r"""
+""" + programme("for-moyenne", valide=True) + r"""
 <h3>Dans VS Code, avec ton carnet</h3>
 <ol><li>Recopie ton programme dans <code>carnet.py</code> et lance-le.</li>
 <li>Essaie-le avec 0 note, puis avec 1 note.</li>
@@ -152,79 +119,10 @@ s'écrit avec un point.</p>
 apprendras à éviter cet arrêt à l'étape 3.3.</li></ol>
 """
 
-SOMME_CORRIGE = '''n = int(input("n ? "))
-total = 0
-for i in range(1, n + 1):
-    total = total + i
-print(total)
-'''
-ADMIS_CORRIGE = '''n = int(input("Combien d'élèves ? "))
-admis = 0
-for i in range(n):
-    moyenne = float(input("Moyenne : "))
-    if moyenne >= 10:
-        admis = admis + 1
-print("Admis :", admis)
-'''
-RESTE_CORRIGE = '''total = int(input("Total à payer ? "))
-mensualite = int(input("Mensualité ? "))
-mois = int(input("Combien de mois ? "))
-reste = total
-for m in range(1, mois + 1):
-    reste = reste - mensualite
-    print("Mois", m, ": reste", reste)
-'''
-
-
-def _indices(un, deux):
-    return "<p>%s</p><details><summary>Un deuxième indice, plus précis</summary><p>%s</p></details>" % (un, deux)
-
-
-FOR_EXERCER = exercice(1, "Application", r"""<p>Écris un programme qui demande un entier <code>n</code> et affiche la somme
-\(1 + 2 + \dots + n\). Vérifie-le avec la formule \(\frac{n(n+1)}{2}\), que tu connais.</p>""" + programme(
-    "for-somme", FOR, 1, "<p>Affiche un seul nombre. Si <code>n</code> vaut 0, la somme vaut 0.</p>",
-    'n = int(input("n ? "))\n# À toi\n', [
-        {"nom": "n = 5", "entrees": [5], "nombres": [15], "attendu": "15"},
-        {"nom": "n = 1", "entrees": [1], "nombres": [1], "attendu": "1"},
-        {"nom": "n = 0", "entrees": [0], "nombres": [0], "attendu": "0"},
-        {"nom": "n = 100", "entrees": [100], "nombres": [5050], "attendu": "5050"},
-    ], entrees=[5], exige=["for"], interdit=["sum"]),
-    _indices("Reprends les trois temps de la méthode : avant, dans, après.",
-             "La dernière valeur doit être <code>n</code>. Quelle borne de fin faut-il écrire ?"),
-    code(SOMME_CORRIGE) + "<p>La borne de fin est <code>n + 1</code>, car elle n'est jamais prise. Pour n = 0, "
-    "<code>range(1, 1)</code> ne donne aucun tour, et le total reste à 0.</p>") + exercice(
-    2, "Entraînement", r"""<p>Pour un conseil de classe, on veut le nombre d'admis. Le programme demande le nombre d'élèves,
-puis la moyenne de chacun, et affiche combien ont <strong>au moins 10</strong>.</p>""" + programme(
-    "for-admis", FOR, 1, "<p>Affiche un seul nombre : le nombre d'admis.</p>",
-    'n = int(input("Combien d\'élèves ? "))\n# À toi\n', [
-        {"nom": "4 élèves : 12, 9.5, 10, 7", "entrees": [4, 12, 9.5, 10, 7], "nombres": [2], "attendu": "2 (10 est admis)"},
-        {"nom": "Tous admis", "entrees": [2, 10, 20], "nombres": [2], "attendu": "2"},
-        {"nom": "Aucun admis", "entrees": [3, 9.99, 0, 5], "nombres": [0], "attendu": "0"},
-        {"nom": "Classe vide", "entrees": [0], "nombres": [0], "attendu": "0"},
-    ], entrees=[4, 12, 9.5, 10, 7], exige=["for"]),
-    _indices("Ici on ne fait pas la somme des moyennes : on compte. De combien augmente le compteur, et quand ?",
-             "Un <code>if</code> dans la boucle, donc deux décalages : 4 espaces pour le <code>if</code>, 8 pour ce qu'il commande."),
-    code(ADMIS_CORRIGE) + "<p>Avec <code>&gt;</code> au lieu de <code>&gt;=</code>, l'élève qui a exactement 10 serait "
-    "oublié. C'est le cas limite à toujours tester.</p>") + exercice(
-    3, "Défi", r"""<p>Une famille doit <code>total</code> francs de frais scolaires et paie la même mensualité chaque mois.
-Affiche, pour chaque mois, son numéro et ce qui reste à payer.</p>
-<p>Exemple, pour 60000 F, 15000 F par mois, pendant 3 mois :</p>""" + ecran(
-        "Mois 1 : reste 45000\nMois 2 : reste 30000\nMois 3 : reste 15000") + programme(
-    "for-reste", FOR, 1, "<p>Le programme demande, dans cet ordre : le total, la mensualité, le nombre de mois.</p>",
-    'total = int(input("Total à payer ? "))\nmensualite = int(input("Mensualité ? "))\n'
-    'mois = int(input("Combien de mois ? "))\n# À toi\n', [
-        {"nom": "60000 F, 15000 F par mois, 3 mois", "entrees": [60000, 15000, 3],
-         "nombres": [1, 45000, 2, 30000, 3, 15000], "attendu": "Mois 1 : reste 45000, puis 30000, puis 15000"},
-        {"nom": "Tout payé en 2 mois", "entrees": [50000, 25000, 2], "nombres": [1, 25000, 2, 0],
-         "attendu": "Mois 1 : reste 25000, puis Mois 2 : reste 0"},
-        {"nom": "1 seul mois", "entrees": [20000, 5000, 1], "nombres": [1, 15000], "attendu": "Mois 1 : reste 15000"},
-        {"nom": "0 mois : rien à afficher", "entrees": [20000, 5000, 0], "nombres": [], "attendu": "rien"},
-    ], entrees=[60000, 15000, 3], exige=["for"]),
-    _indices("Cette fois, il faut une ligne à l'écran par mois. Où placer <code>print</code> ?",
-             "Le premier mois porte le numéro 1 : choisis bien le départ de <code>range</code>. Et une variable "
-             "<code>reste</code> diminue à chaque tour."),
-    code(RESTE_CORRIGE) + "<p>Ici, <code>print</code> est <strong>dans</strong> la boucle : on veut un affichage par mois. "
-    "On calcule le reste avant de l'afficher.</p>")
+# Énoncé, indices, essais et corrigé sont dans contenu/exercices/ : le site et l'application lisent les mêmes fichiers.
+FOR_EXERCER = """
+<p>Du plus simple au plus difficile. Écris d'abord ton programme ; demande un indice seulement si tu bloques.</p>
+""" + programme("for-somme") + programme("for-admis") + programme("for-reste")
 
 FOR_SORTIE = qcm("sortie", [
     ("Combien de fois le mot s'affiche-t-il ?" + code('for k in range(2, 7):\n    print("Bonjour")'),
