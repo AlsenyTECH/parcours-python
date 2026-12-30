@@ -2,10 +2,10 @@
 
     pas_a_pas(code)      un programme qu'on fait avancer ligne par ligne, avec ses variables et son écran
     prediction(cle)      « que va-t-il afficher ? » : l'exercice contenu/exercices/<cle>.json (format 4)
-    programme(ident, …)  un atelier où l'on écrit un programme entier, avec input et print
+    programme(cle)       un atelier où l'on écrit du Python : contenu/exercices/<cle>.json, réponse « programme » (format 5)
 
-Sur le site, modele/python.js les rend interactives. Dans l'application, pas_a_pas est un tableau, prediction est
-un exercice suivi, et programme renvoie vers le site.
+Sur le site, modele/python.js les rend interactives. Dans l'application, pas_a_pas est un tableau ; prediction et
+programme sont des exercices suivis, et le programme s'exécute dans la leçon.
 """
 import contextlib
 import html
@@ -15,7 +15,6 @@ import os
 import sys
 
 ICI = os.path.dirname(os.path.abspath(__file__))
-PAGE = "module-%d.html?etape=%s"   # pas d'ancre : l'application prendrait le lien pour une étape à elle
 
 
 def _json(donnees):
@@ -103,25 +102,17 @@ def lire_exercice(cle):
         return json.load(f)
 
 
-def prediction(cle):
-    lire_exercice(cle)   # une clé mal écrite arrête la construction ici
+def _place(cle, sorte):
+    # Une clé mal écrite, ou du mauvais type, arrête la construction ici.
+    assert lire_exercice(cle)["reponse"]["type"] == sorte, (cle, sorte)
     return '<div data-composant="exercice" data-cle="%s"></div>' % cle
 
 
-def programme(ident, etape, module, consigne, depart, cas, *, entrees=(), exige=(), interdit=(), corrige=None,
-              valide=False):
-    """Un atelier « programme ».
+def prediction(cle):
+    return _place(cle, "choix")
 
-    cas      les essais : {"nom", "entrees", "attendu", "nombres" et/ou "contient"}
-    entrees  valeurs proposées au clavier pour « Exécuter »
-    corrige  code du corrigé, montré sur le site après un premier test (None : corrigé donné ailleurs)
-    valide   vrai si cet atelier compte pour valider l'étape
-    """
-    donnees = {"id": ident, "depart": depart.strip("\n"), "cas": list(cas), "entrees": [str(e) for e in entrees],
-               "exige": list(exige), "interdit": list(interdit), "valide": valide}
-    solution = ('<details class="prog-corrige"><summary>Voir le corrigé (après avoir essayé)</summary>%s</details>'
-                % code(corrige)) if corrige else ""
-    return ('<div class="programme" data-programme="%s"><p class="lab">Atelier : à toi de coder</p>%s'
-            '<div class="prog-statique">%s<p>Cet atelier s\'exécute sur le <a href="%s">site du parcours</a>. '
-            'Tu peux aussi le faire dans VS Code.</p></div>%s</div>'
-            % (_json(donnees), consigne, code(depart), PAGE % (module, etape), solution))
+
+def programme(cle, valide=False):
+    """valide : sur le site, l'étape n'est validée qu'avec cet atelier réussi."""
+    place = _place(cle, "programme")
+    return '<div class="compte">%s</div>' % place if valide else place

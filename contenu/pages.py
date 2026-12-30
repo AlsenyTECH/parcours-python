@@ -7,11 +7,21 @@ import glob
 import html
 import json
 import os
-import sys
+
+import moteur
 
 ICI = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, ICI)
-from _harnais import HARNAIS  # noqa: E402
+# Le banc d'essai du moteur, le même que dans l'application. Le fil Python du site ne rend que 3000 caractères : on
+# coupe ce qui est trop long avant de l'envoyer à la page.
+ENVOI = '''
+def envoyer(fonction, args):
+    r = {"jouer": jouer, "rapport": rapport}[fonction](*args)
+    if "ecran" in r and len(r["ecran"]) > 1200:
+        r = dict(r, ecran=r["ecran"][:1200], coupe=True)
+    for c in r.get("cas", ()):
+        c["obtenu"] = c["obtenu"][:160]
+    print(json.dumps(r, ensure_ascii=False), end="")
+'''
 
 
 def pages(site):
@@ -23,7 +33,8 @@ def donnees():
     for chemin in sorted(glob.glob(os.path.join(ICI, "exercices", "*.json"))):
         with open(chemin, encoding="utf-8") as f:
             exercices[os.path.splitext(os.path.basename(chemin))[0]] = json.load(f)
-    return json.dumps({"harnais": HARNAIS, "exercices": exercices}, ensure_ascii=False)
+    with open(os.path.join(os.path.dirname(moteur.__file__), "partages", "banc.py"), encoding="utf-8") as banc:
+        return json.dumps({"harnais": banc.read() + ENVOI, "exercices": exercices}, ensure_ascii=False)
 
 
 def accueil(site):

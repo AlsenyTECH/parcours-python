@@ -1,0 +1,51 @@
+{
+ "titre": "La moyenne du carnet",
+ "niveau": 1,
+ "enonce": "<p>Complète le programme. Exemple : pour 3 notes, 12 puis 8 puis 16, il affiche 12.0.</p>\n<ul><li>La boucle fait exactement <code>n</code> tours.</li>\n<li>N'affiche qu'un seul nombre : la moyenne.</li>\n<li>Si <code>n</code> vaut 0, affiche <code>Aucune note</code> : on ne divise jamais par zéro.</li></ul>",
+ "indices": [
+  "<p>Reprends les trois temps de la méthode : <code>total = 0</code> avant, on ajoute dedans, on affiche après.</p>",
+  "<p>La boucle fait <code>n</code> tours : <code>range(n)</code> suffit. La note se demande <strong>dans</strong> la boucle.</p>",
+  "<p>Après la boucle, regarde d'abord si <code>n</code> vaut 0, avec <code>if</code> et <code>else</code>.</p>"
+ ],
+ "reponse": {
+  "type": "programme",
+  "depart": "n = int(input(\"Combien de notes ? \"))\ntotal = 0\n\n# 1. Écris une boucle qui fait n tours.\n#    À chaque tour : demande une note, puis ajoute-la au total.\n\n# 2. Après la boucle : affiche la moyenne,\n#    ou « Aucune note » si n vaut 0.\n",
+  "entrees": [3, 12, 8, 16],
+  "cas": [
+   {
+    "nom": "3 notes : 12, 8, 16",
+    "entrees": [3, 12, 8, 16],
+    "nombres": [12],
+    "attendu": "12.0"
+   },
+   {
+    "nom": "1 seule note : 15.5",
+    "entrees": [1, 15.5],
+    "nombres": [15.5],
+    "attendu": "15.5"
+   },
+   {
+    "nom": "Que des zéros",
+    "entrees": [2, 0, 0],
+    "nombres": [0],
+    "attendu": "0.0"
+   },
+   {
+    "nom": "La dernière note compte : 10, 10, 10, 20",
+    "entrees": [4, 10, 10, 10, 20],
+    "nombres": [12.5],
+    "attendu": "12.5"
+   },
+   {
+    "nom": "Aucune note",
+    "entrees": [0],
+    "nombres": [],
+    "contient": "aucune note",
+    "attendu": "Aucune note"
+   }
+  ],
+  "exige": ["for"],
+  "interdit": ["sum"]
+ },
+ "correction": "<pre>n = int(input(\"Combien de notes ? \"))\ntotal = 0\nfor i in range(n):\n    note = float(input(\"Note : \"))\n    total = total + note\nif n == 0:\n    print(\"Aucune note\")\nelse:\n    print(\"Moyenne :\", total / n)</pre><p>La division est <strong>après</strong> la boucle, et seulement si <code>n</code> n'est pas nul.</p>"
+}

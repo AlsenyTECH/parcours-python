@@ -1,0 +1,43 @@
+{
+ "titre": "La somme de 1 à n",
+ "niveau": 1,
+ "enonce": "<p>Écris un programme qui demande un entier <code>n</code> et affiche la somme\n\\(1 + 2 + \\dots + n\\). Vérifie-le avec la formule \\(\\frac{n(n+1)}{2}\\), que tu connais.</p><p>Affiche un seul nombre. Si <code>n</code> vaut 0, la somme vaut 0.</p>",
+ "indices": [
+  "<p>Reprends les trois temps de la méthode : avant, dans, après.</p>",
+  "<p>La dernière valeur doit être <code>n</code>. Quelle borne de fin faut-il écrire ?</p>"
+ ],
+ "reponse": {
+  "type": "programme",
+  "depart": "n = int(input(\"n ? \"))\n# À toi\n",
+  "entrees": [5],
+  "cas": [
+   {
+    "nom": "n = 5",
+    "entrees": [5],
+    "nombres": [15],
+    "attendu": "15"
+   },
+   {
+    "nom": "n = 1",
+    "entrees": [1],
+    "nombres": [1],
+    "attendu": "1"
+   },
+   {
+    "nom": "n = 0",
+    "entrees": [0],
+    "nombres": [0],
+    "attendu": "0"
+   },
+   {
+    "nom": "n = 100",
+    "entrees": [100],
+    "nombres": [5050],
+    "attendu": "5050"
+   }
+  ],
+  "exige": ["for"],
+  "interdit": ["sum"]
+ },
+ "correction": "<pre>n = int(input(&quot;n ? &quot;))\ntotal = 0\nfor i in range(1, n + 1):\n    total = total + i\nprint(total)</pre><p>La borne de fin est <code>n + 1</code>, car elle n'est jamais prise. Pour n = 0, <code>range(1, 1)</code> ne donne aucun tour, et le total reste à 0.</p>"
+}

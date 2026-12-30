@@ -20,24 +20,28 @@ sys.path.insert(0, CONTENU)
 import module1  # noqa: E402
 import paquet_relecture  # noqa: E402
 from _briques import executer  # noqa: E402
-from _harnais import HARNAIS  # noqa: E402
 from moteur.blocs import Qcm, parcourir  # noqa: E402
-
-BANC = {}
-exec(HARNAIS, BANC)
-CORRIGES = {"for-moyenne": module1.MOYENNE_CORRIGE, "for-somme": module1.SOMME_CORRIGE,
-            "for-admis": module1.ADMIS_CORRIGE, "for-reste": module1.RESTE_CORRIGE}
+from moteur.partages import banc  # noqa: E402
 
 
 def textes(corps):
     return "".join(n for n in parcourir(corps) if isinstance(n, str))
 
 
-def predictions():
-    dossier, n = os.path.join(CONTENU, "exercices"), 0
+def exercices(sorte):
+    """Les exercices du dossier dont la réponse est de ce type : {clé: exercice}."""
+    dossier, trouves = os.path.join(CONTENU, "exercices"), {}
     for nom in sorted(os.listdir(dossier)):
         with open(os.path.join(dossier, nom), encoding="utf-8") as f:
             x = json.load(f)
+        if x["reponse"]["type"] == sorte:
+            trouves[nom[:-len(".json")]] = x
+    return trouves
+
+
+def predictions():
+    n = 0
+    for nom, x in exercices("choix").items():
         src = html.unescape(re.search(r"<pre>(.*?)</pre>", x["enonce"], re.S).group(1))
         vu = executer(src).split()
         justes = [c for c in x["reponse"]["choix"] if c.get("juste")]
@@ -52,15 +56,18 @@ def predictions():
 
 
 def ateliers(corps):
-    vus = 0
-    for brut in re.findall(r'data-programme="([^"]*)"', textes(corps)):
-        d = json.loads(html.unescape(brut))
-        essai = lambda src: BANC["rapport"](src, d["cas"], d["exige"], d["interdit"])
-        depart, corrige = essai(d["depart"]), essai(CORRIGES[d["id"]])
-        assert depart["consigne"] or not all(c["ok"] for c in depart["cas"]), (d["id"], "accepte le code de départ")
-        assert not corrige["consigne"] and all(c["ok"] for c in corrige["cas"]), (d["id"], corrige)
-        r = BANC["jouer"](CORRIGES[d["id"]], d["entrees"])
-        assert r["erreur"] is None and r["reste"] == 0, (d["id"], "valeurs proposées au clavier", r)
+    """Le banc est celui de l'application. Le corrigé est le premier <pre> de la correction."""
+    vus, places = 0, re.findall(r'data-cle="([^"]*)"', textes(corps))
+    for cle, x in exercices("programme").items():
+        if cle not in places:
+            continue
+        r = x["reponse"]
+        corrige = html.unescape(re.search(r"<pre>(.*?)</pre>", x["correction"], re.S).group(1))
+        essai = lambda src: banc.rapport(src, r["cas"], r.get("exige", ()), r.get("interdit", ()), r.get("entrees", ()))
+        assert not essai(r["depart"])["reussi"], (cle, "accepte le code de départ")
+        assert essai(corrige)["reussi"], (cle, essai(corrige))
+        vu = banc.jouer(corrige, r.get("entrees", ()))
+        assert vu["erreur"] is None and vu["reste"] == 0, (cle, "valeurs proposées au clavier", vu)
         vus += 1
     return vus
 
@@ -86,7 +93,7 @@ def messages():
                          ("total = 0\nfor i in range(1, 4):\ntotal = 1",
                           "expected an indented block after 'for' statement on line 2"),
                          ("for i in range('5'):\n    pass", "'str' object cannot be interpreted as an integer")]:
-        assert BANC["jouer"](src, [])["erreur"]["message"] == attendu, attendu
+        assert banc.jouer(src, [])["erreur"]["message"] == attendu, attendu
 
 
 def paquet():
