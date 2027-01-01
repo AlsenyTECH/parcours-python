@@ -1,0 +1,30 @@
+{
+ "titre": "Une commande au mauvais endroit",
+ "niveau": 2,
+ "enonce": "<p>Ibrahima est entré dans Python, puis il tape une commande. Git est installé. Que se passe-t-il ?</p><pre>&gt;&gt;&gt; git --version</pre>",
+ "indices": [
+  "<p>Le début de la ligne dit à qui il parle.</p>"
+ ],
+ "reponse": {
+  "type": "choix",
+  "choix": [
+   {
+    "texte": "La version de Git s'affiche",
+    "retour": "<p>Ce serait vrai dans le terminal. Après <code>&gt;&gt;&gt;</code>, c'est Python qui lit la ligne.</p>"
+   },
+   {
+    "texte": "Python quitte et revient au terminal",
+    "retour": "<p>Seul <code>exit()</code> fait sortir de Python.</p>"
+   },
+   {
+    "texte": "Une erreur : Python ne connaît pas le nom <code>git</code>",
+    "juste": true
+   },
+   {
+    "texte": "Git s'installe",
+    "retour": "<p>Aucune de ces commandes n'installe quelque chose.</p>"
+   }
+  ]
+ },
+ "correction": "<p>Python affiche <code>NameError: name 'git' is not defined</code> : pour lui, <code>git</code> est une variable jamais créée. Il faut sortir avec <code>exit()</code>, puis retaper la commande.</p>"
+}

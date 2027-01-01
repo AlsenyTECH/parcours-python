@@ -1,0 +1,30 @@
+{
+ "titre": "Le terminal ouvert trop tôt",
+ "niveau": 2,
+ "enonce": "<p>Dans l'ordre : Khady ouvre un terminal, elle installe Git, puis elle tape <code>git --version</code> dans ce même terminal. Qu'obtient-elle le plus souvent ?</p>",
+ "indices": [
+  "<p>À quel moment le terminal lit-il la liste des dossiers ?</p>"
+ ],
+ "reponse": {
+  "type": "choix",
+  "choix": [
+   {
+    "texte": "Le numéro de version : Git vient d'être installé",
+    "retour": "<p>Il est installé, mais ce terminal a lu sa liste avant l'installation.</p>"
+   },
+   {
+    "texte": "« Commande non reconnue » : il faut réinstaller Git",
+    "retour": "<p>Le message est le bon, pas la conclusion. Git est installé.</p>"
+   },
+   {
+    "texte": "« Commande non reconnue » : il faut ouvrir un nouveau terminal",
+    "juste": true
+   },
+   {
+    "texte": "La ligne <code>&gt;&gt;&gt;</code>",
+    "retour": "<p>Ce signe vient de Python, pas de Git.</p>"
+   }
+  ]
+ },
+ "correction": "<p>Le terminal a lu la liste des dossiers à son ouverture, donc avant Git. Un nouveau terminal lit la nouvelle liste.</p>"
+}

@@ -1,0 +1,30 @@
+{
+ "titre": "Une commande et son option",
+ "niveau": 1,
+ "enonce": "<p>Dans un terminal neuf, Awa tape cette commande. Python est bien installé. Que voit-elle ?</p><pre>python --version</pre>",
+ "indices": [
+  "<p><code>--version</code> précise la demande. Que demande Awa ?</p>"
+ ],
+ "reponse": {
+  "type": "choix",
+  "choix": [
+   {
+    "texte": "La ligne <code>&gt;&gt;&gt;</code>, qui attend du code",
+    "retour": "<p>C'est ce que donne <code>python</code> tout seul. Ici, l'option demande seulement la version.</p>"
+   },
+   {
+    "texte": "Une ligne comme <code>Python 3.15.3</code>, puis le terminal attend la commande suivante",
+    "juste": true
+   },
+   {
+    "texte": "Rien : il faut d'abord ouvrir VS Code",
+    "retour": "<p>Le terminal et VS Code sont indépendants. Python n'a pas besoin de VS Code.</p>"
+   },
+   {
+    "texte": "Python s'installe",
+    "retour": "<p>Une commande lance un programme déjà présent. Ici, Python est installé : il répond.</p>"
+   }
+  ]
+ },
+ "correction": "<p>Python écrit sa version et s'arrête tout de suite. Le terminal reprend la main.</p>"
+}
