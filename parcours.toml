@@ -40,6 +40,6 @@ fichier = "module-{num}.html"
 temps = [
   { nom = "Comprendre", consigne = "Lis, puis fais avancer le programme ligne par ligne." },
   { nom = "Prédire", consigne = "Écris ta réponse sur une feuille avant de cliquer." },
-  { nom = "Programmer", consigne = "Écris le programme toi-même ; des essais automatiques le vérifient." },
+  { nom = "Programmer", consigne = "Fais-le toi-même, dans la page ou sur ton ordinateur." },
   { nom = "S'exercer", consigne = "Trois exercices, puis le test de sortie." },
 ]

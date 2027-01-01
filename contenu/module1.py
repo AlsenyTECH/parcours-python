@@ -91,6 +91,11 @@ arrive (la note tapée est enfin valable) : <code>while</code>.</p>
     ["Croire que <code>range(1, 5)</code> va jusqu'à 5", "Il manque la dernière valeur, sans aucun message d'erreur.",
      "Pour aller jusqu'à <code>n</code>, écrire <code>n + 1</code>."],
     ["Écrire <code>total = 0</code> dans la boucle", "Le total repart de zéro à chaque tour.", "Le mettre avant la boucle."],
+    ["Une seule variable pour la valeur tapée et pour le total",
+     "La nouvelle saisie efface le total. C'est une vraie erreur, faite en suivant cette étape.",
+     "Deux variables, avec des noms clairs : <code>montant</code> et <code>total</code>."],
+    ["Dire « ça marche » parce que le programme se lance", "Python signale un code mal écrit, pas un calcul faux.",
+     "Calculer un exemple à la main, puis comparer."],
     ["Oublier les deux-points", "<code>SyntaxError: expected ':'</code> (deux-points attendus)",
      "Une ligne <code>for</code> finit toujours par <code>:</code>."],
     ["Oublier le décalage", "<code>IndentationError: expected an indented block after 'for' statement on line 2</code> "
@@ -102,7 +107,7 @@ arrive (la note tapée est enfin valable) : <code>while</code>.</p>
 FOR_PREDIRE = r"""
 <p>Écris ta réponse sur une feuille, puis choisis. Si tu te trompes, lis pourquoi avant de passer au suivant.</p>
 """ + "".join(prediction(c) for c in (
-    "for-somme-apres", "for-somme-dedans", "for-range-seul", "for-pas", "for-remise-a-zero", "for-zero-tour"))
+    "for-somme-apres", "for-somme-dedans", "for-range-seul", "for-pas", "for-remise-a-zero", "for-zero-tour", "for-si-dehors"))
 
 FOR_PROGRAMMER = r"""
 <h3>Le carnet de notes calcule une moyenne</h3>

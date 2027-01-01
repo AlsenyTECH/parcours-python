@@ -1,0 +1,30 @@
+{
+ "titre": "Dans la boucle, mais hors du « if »",
+ "niveau": 3,
+ "enonce": "<p>Qu'affiche ce programme ? Écris tout ce qui apparaît à l'écran.</p><pre>p = 0\nfor k in range(2, 6):\n    if k % 2 == 1:\n        p = p + k\n    print(p)</pre>",
+ "indices": [
+  "<p>Cherche <code>print</code> et regarde son décalage : dépend-il du <code>if</code>, ou de la boucle ?</p>"
+ ],
+ "reponse": {
+  "type": "choix",
+  "choix": [
+   {
+    "texte": "<code>8</code>",
+    "retour": "<p>8 est la dernière valeur de <code>p</code>, et ton calcul est juste. Mais <code>print</code> est dans la boucle : il s'exécute à chaque tour.</p>"
+   },
+   {
+    "texte": "<code>3</code>, puis <code>8</code>",
+    "retour": "<p>Il faudrait que <code>print</code> soit dans le <code>if</code>. Ici, il a le même décalage que le <code>if</code>.</p>"
+   },
+   {
+    "texte": "<code>0</code>, puis <code>3</code>, puis <code>3</code>, puis <code>8</code>",
+    "juste": true
+   },
+   {
+    "texte": "<code>0</code>, puis <code>3</code>, puis <code>0</code>, puis <code>5</code>",
+    "retour": "<p><code>p</code> garde sa valeur d'un tour à l'autre : rien ne le remet à zéro.</p>"
+   }
+  ]
+ },
+ "correction": "<p><code>k</code> vaut 2, 3, 4, 5 : quatre tours, donc quatre affichages. Quand <code>k</code> vaut 2 ou 4, le <code>if</code> est faux : <code>p</code> ne change pas, mais <code>print</code> s'exécute quand même.</p>"
+}

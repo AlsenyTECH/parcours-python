@@ -1,0 +1,30 @@
+{
+ "titre": "Écrire n'est pas exécuter",
+ "niveau": 2,
+ "enonce": "<p>Un ordinateur a VS Code et Git, mais pas Python. Que peut-on faire avec un fichier <code>carnet.py</code> ?</p>",
+ "indices": [
+  "<p>Reprends le rôle de chacun des trois outils.</p>"
+ ],
+ "reponse": {
+  "type": "choix",
+  "choix": [
+   {
+    "texte": "L'écrire, l'enregistrer dans Git et l'exécuter",
+    "retour": "<p>Il manque l'outil qui exécute.</p>"
+   },
+   {
+    "texte": "L'écrire et l'enregistrer dans Git, mais pas l'exécuter",
+    "juste": true
+   },
+   {
+    "texte": "Rien du tout",
+    "retour": "<p>VS Code ouvre et modifie n'importe quel fichier de texte, même sans Python.</p>"
+   },
+   {
+    "texte": "L'exécuter seulement",
+    "retour": "<p>C'est l'inverse : exécuter est justement le rôle de Python.</p>"
+   }
+  ]
+ },
+ "correction": "<p>VS Code sert à écrire, Git garde les versions. Sans Python, personne n'exécute le programme.</p>"
+}

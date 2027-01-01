@@ -17,11 +17,14 @@ import tempfile
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CONTENU = os.path.join(RACINE, "contenu")
 sys.path.insert(0, CONTENU)
+import module0  # noqa: E402
 import module1  # noqa: E402
 import paquet_relecture  # noqa: E402
 from _briques import executer  # noqa: E402
 from moteur.blocs import Qcm, parcourir  # noqa: E402
 from moteur.partages import banc  # noqa: E402
+
+CORPS = {**module0.CORPS, **module1.CORPS}
 
 
 def textes(corps):
@@ -42,10 +45,13 @@ def exercices(sorte):
 def predictions():
     n = 0
     for nom, x in exercices("choix").items():
-        src = html.unescape(re.search(r"<pre>(.*?)</pre>", x["enonce"], re.S).group(1))
-        vu = executer(src).split()
         justes = [c for c in x["reponse"]["choix"] if c.get("juste")]
         assert len(justes) == 1, nom
+        if nom.startswith("outils-"):   # le terminal ou l'installation : rien à exécuter en Python
+            assert all(c.get("retour") for c in x["reponse"]["choix"] if not c.get("juste")), nom
+            continue
+        src = html.unescape(re.search(r"<pre>(.*?)</pre>", x["enonce"], re.S).group(1))
+        vu = executer(src).split()
         assert re.findall(r"<code>(.*?)</code>", justes[0]["texte"]) == vu, (nom, vu)
         for c in x["reponse"]["choix"]:
             if not c.get("juste"):
@@ -92,6 +98,7 @@ def messages():
     for src, attendu in [("total = 0\nfor i in range(1, 4)\n    pass", "expected ':'"),
                          ("total = 0\nfor i in range(1, 4):\ntotal = 1",
                           "expected an indented block after 'for' statement on line 2"),
+                         ("git --version", "name 'git' is not defined"),
                          ("for i in range('5'):\n    pass", "'str' object cannot be interpreted as an integer")]:
         assert banc.jouer(src, [])["erreur"]["message"] == attendu, attendu
 
@@ -99,7 +106,7 @@ def messages():
 def paquet():
     with tempfile.TemporaryDirectory() as tmp:
         sortie = os.path.join(tmp, "p.zip")
-        assert set(paquet_relecture.construire(sortie)) == set(module1.CORPS)
+        assert set(paquet_relecture.construire(sortie)) == set(CORPS)
         return os.path.getsize(sortie)
 
 
@@ -107,7 +114,7 @@ if __name__ == "__main__":
     print("Prédictions exécutées :", predictions())
     messages()
     print("Messages d'erreur du cours : conformes")
-    for cle, corps in module1.CORPS.items():
+    for cle, corps in CORPS.items():
         print("%s : %d ateliers (départ refusé, corrigé accepté), %d programmes de test exécutés"
               % (cle, ateliers(corps), tests(corps)))
     print("Paquet MathNexus accepté : %d octets" % paquet())

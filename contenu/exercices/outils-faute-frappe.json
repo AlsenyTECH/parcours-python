@@ -1,0 +1,30 @@
+{
+ "titre": "Lire avant d'agir",
+ "niveau": 1,
+ "enonce": "<p>Le terminal n'a pas reconnu cette commande. Quelle est la première chose à faire ?</p><pre>pyton --version</pre>",
+ "indices": [
+  "<p>Relis la commande lettre par lettre.</p>"
+ ],
+ "reponse": {
+  "type": "choix",
+  "choix": [
+   {
+    "texte": "Réinstaller Python",
+    "retour": "<p>Trop tôt : le message dit « pas trouvé », pas « pas installé ». Regarde l'orthographe.</p>"
+   },
+   {
+    "texte": "Corriger la commande : il manque un <code>h</code>",
+    "juste": true
+   },
+   {
+    "texte": "Redémarrer l'ordinateur",
+    "retour": "<p>La même faute donnera le même message après le redémarrage.</p>"
+   },
+   {
+    "texte": "Modifier le <code>PATH</code>",
+    "retour": "<p>Le terminal cherche un programme nommé « pyton ». Aucune liste de dossiers ne le contient.</p>"
+   }
+  ]
+ },
+ "correction": "<p>Le terminal cherche exactement le mot tapé. On vérifie toujours l'orthographe avant de soupçonner l'installation.</p>"
+}

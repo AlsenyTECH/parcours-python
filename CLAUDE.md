@@ -49,6 +49,7 @@ Le site publié montre les étapes `publie`. Les brouillons sont dans `/apercu/`
 
 Modèle : `py-boucle-for` dans `contenu/module1.py`. Un atelier = un fichier dans `contenu/exercices/`, placé par
 `programme("<clé>")` ; son corrigé est le premier `<pre>` de `correction`, que `outils/verifier_etapes.py` exécute.
+Une prédiction dont le nom commence par `outils-` parle du terminal : son énoncé n'est pas exécuté.
 Le banc d'essai est celui du moteur (`moteur/partages/banc.py`), le même que dans l'application.
 
 ## Besoins notés pour le moteur
@@ -67,4 +68,6 @@ Les ateliers s'exécutent dans l'application. Un lien vers le site s'écrit `mod
 - 27/12/2026 : plan accepté, test de niveau passé (1.1, 1.2, 1.3 sautées). **Étape pilote 1.7 écrite, en brouillon, avec sa vidéo** :
   Alseny la suit, dit ce qui n'est pas clair, puis on fixe le modèle.
 - Alseny a demandé (27/12) de fusionner directement ici et d'envoyer en brouillon dans l'application, où il valide.
+- 01/01/2027 : Alseny a réussi le test de sortie de 1.7 (5 sur 5) ; l'étape est `verifie`, il décide de la publier. Ses deux
+  erreurs y sont ajoutées. Étape 0.1 écrite, sans vidéo (script à lui montrer). Ne pas écrire 0.2 avant qu'il ait réussi 0.1.
 - 30/12/2026 : ateliers passés au format 5 (exécutés dans l'application). Pages est activé.

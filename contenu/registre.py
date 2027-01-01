@@ -33,7 +33,7 @@ PARTIES = [
         E("py-boucle-while", 'Boucle while', 60,
           'Écrire une boucle qui s’arrête et dire pourquoi elle s’arrête. Cela me sert à : redemander une note tant qu’elle n’est pas entre 0 et 20 ; programmer l’algorithme d’Euclide.', ["py-conditions"]),
         E("py-boucle-for", 'Boucle for et range', 120,
-          'Calculer une somme et compter des cas avec for, sans oublier la dernière valeur.', ["py-boucle-while"]),
+          'Calculer une somme et compter des cas avec for, sans oublier la dernière valeur.', ["py-boucle-while"], statut="verifie"),
         E("git-historique", 'Git : lire l’historique et comparer', 60,
           'Retrouver le commit qui a changé une ligne et lire un git diff. Cela me sert à : voir exactement ce que Claude a changé dans MathNexus.', ["git-premier-commit"]),
     ]),
